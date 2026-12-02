@@ -7,10 +7,21 @@ authors = [
     { name = "mpraes", email = "renan.de.moraes777@gmail.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "dfsummary>=0.4",
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
+    "missingno>=0.5.2",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "plotly>=7.2.0",
+    "reportlab>=5.1.3",
+    "seaborn>=0.13.2",
+    "summarytools>=0.4.0",
+]
 
-[project.scripts]
-dados-mercado-seguros = "dados_mercado_seguros:main"
+[tool.uv]
+package = false
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]

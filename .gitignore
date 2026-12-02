@@ -10,3 +10,5 @@ wheels/
 .venv
 
 storage/
+reports/
+uv.lock
