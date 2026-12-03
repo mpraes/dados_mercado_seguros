@@ -1,8 +1,8 @@
 from pathlib import Path
 
-import matplotlib.pyplot as plt
 import pandas as pd
-import seaborn as sns
+
+from utils.graficos_eda import grafico_barras, grafico_boxplot, grafico_histograma
 
 RAIZ = Path(__file__).resolve().parents[2]
 LANDING = RAIZ / "storage" / "landing"
@@ -123,56 +123,8 @@ def relacionar(principal, auxiliar, esquerda, direita):
     else:
         presentes = set(map(tuple, principal[chaves_esq].itertuples(index=False)))
         chave_aux = map(tuple, auxiliar[chaves_dir].itertuples(index=False))
-        sem_utilizacao = auxiliar.loc[
-            [chave not in presentes for chave in chave_aux]
-        ]
+        sem_utilizacao = auxiliar.loc[[chave not in presentes for chave in chave_aux]]
     return resultado, duplicados, sem_correspondencia, sem_utilizacao
-
-
-def grafico_barras(
-    categorias, valores, titulo, xlabel, ylabel, caminho, figsize=(12, 8)
-):
-    quadro = pd.DataFrame(
-        {"categoria": pd.Series(categorias).astype(str), "valor": list(valores)}
-    )
-    quadro = quadro.sort_values("valor", ascending=False)
-    fig, ax = plt.subplots(figsize=figsize)
-    sns.barplot(
-        data=quadro,
-        x="valor",
-        y="categoria",
-        order=quadro["categoria"].tolist(),
-        orient="y",
-        errorbar=None,
-        ax=ax,
-    )
-    ax.set_title(titulo)
-    ax.set_xlabel(xlabel)
-    ax.set_ylabel(ylabel)
-    fig.savefig(caminho, bbox_inches="tight")
-    plt.show()
-    plt.close(fig)
-
-
-def grafico_histograma(serie, titulo, xlabel, caminho, bins=50, ylabel="Frequência"):
-    fig, ax = plt.subplots()
-    sns.histplot(x=serie.dropna(), bins=bins, ax=ax)
-    ax.set_title(titulo)
-    ax.set_xlabel(xlabel)
-    ax.set_ylabel(ylabel)
-    fig.savefig(caminho, bbox_inches="tight")
-    plt.show()
-    plt.close(fig)
-
-
-def grafico_boxplot(serie, titulo, ylabel, caminho):
-    fig, ax = plt.subplots()
-    sns.boxplot(y=serie.dropna(), ax=ax)
-    ax.set_title(titulo)
-    ax.set_ylabel(ylabel)
-    fig.savefig(caminho, bbox_inches="tight")
-    plt.show()
-    plt.close(fig)
 
 
 class Relatorio:
